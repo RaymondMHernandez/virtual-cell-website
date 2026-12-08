@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Cell for Drug Prioritization</title>
+  <meta name="description" content="Predict pathway-level responses to novel compounds across 50 cancer cell lines to prioritize candidates for experimental research.">
+  <meta name="theme-color" content="#0b1926">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Virtual Cell for Drug Prioritization">
+  <meta property="og:description" content="Explore the Virtual Cell product, technical approach, and held-out evaluation on previously unseen drugs.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="svg-library" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brand-icon" viewBox="0 0 40 40">
+      <path d="M20 3 34.7 11.5v17L20 37 5.3 28.5v-17L20 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m5.3 11.5 14.7 8.6 14.7-8.6M20 20.1V37m0-17V9.5m0 10.6-9 5.2m9-5.2 9 5.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="20" cy="20" r="3.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="M8 5.4 19 12 8 18.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="compound-icon" viewBox="0 0 32 32"><path d="m12 7 8 4.5v9L12 25l-8-4.5v-9L12 7Zm8 4.5 7-4m-7 13 7 4M12 7V3m0 22v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="27" cy="7.5" r="2" fill="currentColor"/><circle cx="27" cy="24.5" r="2" fill="currentColor"/></symbol>
+    <symbol id="cell-icon" viewBox="0 0 32 32"><path d="M28 16c0 7-5 12-12 12S4 23 4 16 9 4 16 4s12 5 12 12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10h.1m12 11h.1m-11 2h.1m10-13h.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="response-icon" viewBox="0 0 32 32"><path d="M5 5v22h22M9 21l5-7 4 3 8-9m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview"><svg aria-hidden="true" width="37" height="37"><use href="#brand-icon"/></svg><span>Virtual Cell</span></a>
+      <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#product">Product</a>
+        <a href="#demo">Demo</a>
+        <a href="#technology">Technology</a>
+        <a href="#results">Results</a>
+        <a href="#team">Team</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="overview" class="hero" tabindex="-1" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="project-name">Virtual Cell for Drug Prioritization</p>
+          <h1 id="hero-title">Better drug discovery starts <em>before the lab.</em></h1>
+          <p class="hero-description">Predict how novel drug compounds affect biological pathways across cancer cell lines, helping researchers prioritize candidates before conducting laboratory experiments.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#demo"><svg aria-hidden="true" width="19" height="19"><use href="#play-icon"/></svg> Watch the Demo</a>
+            <a class="button button-outline" href="#results">Explore Our Results</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <svg class="cell-figure" viewBox="0 0 570 470" role="img" aria-labelledby="cell-title cell-description" xmlns="http://www.w3.org/2000/svg">
+            <title id="cell-title">Conceptual illustration of cellular perturbation</title>
+            <desc id="cell-description">An input compound approaches the outer membrane of a cell. Inside, a connected network represents biological pathways responding to perturbation.</desc>
+            <defs>
+              <pattern id="plot-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8bb4c3" stroke-opacity=".16" stroke-width="1"/></pattern>
+              <radialGradient id="cell-fill"><stop stop-color="#1b514f" stop-opacity=".75"/><stop offset="1" stop-color="#133743" stop-opacity=".25"/></radialGradient>
+              <radialGradient id="node-fill"><stop stop-color="#c4fff0"/><stop offset="1" stop-color="#63dfc1"/></radialGradient>
+              <marker id="signal-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="m1 1 4 2-4 2" fill="none" stroke="#f2c586" stroke-width="1.2"/></marker>
+            </defs>
+            <rect x="15" y="14" width="540" height="435" rx="8" fill="#101f2d" stroke="#344e5d"/>
+            <path d="M15 56h540" stroke="#344e5d"/>
+            <text x="36" y="40" class="figure-overline">CELLULAR PERTURBATION</text>
+            <circle cx="532" cy="35" r="3" fill="#72e4c8"/>
+            <rect x="16" y="57" width="538" height="352" fill="url(#plot-grid)"/>
+            <g fill="none" transform="rotate(-21 310 232)">
+              <ellipse cx="310" cy="232" rx="172" ry="137" stroke="#75d4bf" stroke-opacity=".26" stroke-dasharray="3 7"/>
+              <ellipse cx="310" cy="232" rx="154" ry="119" fill="url(#cell-fill)" stroke="#68c7b4" stroke-opacity=".88"/>
+              <ellipse cx="310" cy="232" rx="147" ry="111" stroke="#568c91" stroke-opacity=".65"/>
+              <ellipse cx="310" cy="232" rx="124" ry="90" stroke="#71c5b8" stroke-opacity=".24" stroke-dasharray="2 6"/>
+            </g>
+            <g fill="none" stroke="#507e87" stroke-width="1.1" opacity=".85">
+              <path d="m183 235 55-57 52 61-62 50-45-54 73-19 34 23 54 27 68-27-27-59-41 86-43 45-73-22 28-73-18-38 68-39 79 41-95 59 95-59 37-39"/>
+              <path d="m306 139 29 63 50-22m-84 131 96 13 15-85 38 18m-75 94 22-27m-59-190-33 5m-98 175 21-25"/>
+            </g>
+            <g fill="none" stroke="#73e2c6" stroke-width="1.8" opacity=".9">
+              <path d="m183 235 73-19 34 23 45-37 50-22 37-39m-132 98 54 27-43 45m43-45 68-27"/>
+            </g>
+            <g fill="#264954" stroke="#6db7ac" stroke-width="1.2">
+              <circle cx="238" cy="178" r="4"/><circle cx="228" cy="289" r="5"/><circle cx="306" cy="139" r="5"/><circle cx="397" cy="324" r="4.5"/><circle cx="450" cy="257" r="4"/><circle cx="375" cy="351" r="3.5"/><circle cx="338" cy="134" r="3.5"/><circle cx="207" cy="314" r="3.5"/>
+            </g>
+            <g class="signal-halo" fill="none" stroke="#75eccd" stroke-opacity=".45">
+              <circle cx="183" cy="235" r="13"/><circle cx="183" cy="235" r="20" stroke-dasharray="2 4"/>
+              <circle cx="290" cy="239" r="19"/><circle cx="290" cy="239" r="26" stroke-dasharray="2 5"/>
+              <circle cx="385" cy="180" r="14"/><circle cx="344" cy="266" r="13"/>
+            </g>
+            <g fill="url(#node-fill)">
+              <circle cx="183" cy="235" r="5.5"/><circle cx="256" cy="216" r="4.5"/><circle cx="290" cy="239" r="8"/><circle cx="335" cy="202" r="5"/><circle cx="385" cy="180" r="6"/><circle cx="422" cy="141" r="4"/><circle cx="344" cy="266" r="5.5"/><circle cx="301" cy="311" r="4.5"/><circle cx="412" cy="239" r="5"/>
+            </g>
+            <g fill="none" stroke="#f2c586" stroke-width="1.5" stroke-linecap="round">
+              <path d="m75 214 16 9v18l-16 9-16-9v-18l16-9Zm16 9 15-9m-15 27 15 9m-31-36v-12"/>
+              <path d="M118 232h44" stroke-dasharray="3 6" marker-end="url(#signal-arrow)"/>
+            </g>
+            <g fill="#f2c586"><circle cx="107" cy="214" r="2.6"/><circle cx="107" cy="250" r="2.6"/><circle cx="75" cy="202" r="2.6"/></g>
+            <g fill="none" stroke="#73949f" stroke-width="1"><path d="M75 268v19H48m374-146 33-27h62m-106 190 50 52h55"/></g>
+            <g class="figure-label"><text x="38" y="309">Compound</text><text x="442" y="105">Pathway</text><text x="438" y="378">Cell membrane</text></g>
+            <path d="M15 409h540" stroke="#344e5d"/>
+            <circle cx="41" cy="430" r="4" fill="#f2c586"/><text x="52" y="434" class="figure-label">Drug input</text>
+            <circle cx="152" cy="430" r="4" fill="#77e5ca"/><text x="163" y="434" class="figure-label">Pathway network</text>
+            <text x="533" y="434" text-anchor="end" class="figure-caption">Conceptual illustration</text>
+          </svg>
+        </figure>
+      </div>
+      <dl class="wrap hero-stats">
+        <div><dt>Supported cancer cell lines</dt><dd>50</dd></div>
+        <div><dt>Hallmark biological pathways</dt><dd>50</dd></div>
+        <div><dt>Previously unseen drugs in held-out evaluation</dt><dd>75</dd></div>
+      </dl>
+    </section>
+
+    <section class="section problem" aria-labelledby="problem-title">
+      <div class="wrap problem-layout">
+        <div>
+          <p class="eyebrow"><span></span> The problem</p>
+          <h2 id="problem-title">Which compounds<br class="desktop-break"> should go to the lab?</h2>
+        </div>
+        <div class="problem-copy">
+          <p>Experimental drug screening takes time and laboratory resources. When researchers have many compounds to consider, deciding which ones to evaluate is a challenge in itself.</p>
+          <p>Virtual Cell gives computational and molecular biologists predicted pathway-level responses they can use to prioritize candidates and develop hypotheses for experimental validation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="product" class="section product" tabindex="-1" aria-labelledby="product-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Product</p>
+          <h2 id="product-title">From compound to pathway response.</h2>
+        </div>
+        <div class="product-layout">
+          <ol class="steps" role="list">
+            <li><svg aria-hidden="true" width="32" height="32"><use href="#compound-icon"/></svg><div><h3>Enter a compound</h3><p>Provide its SMILES representation, a text notation for chemical structure.</p></div></li>
+            <li><svg aria-hidden="true" width="32" height="32"><use href="#cell-icon"/></svg><div><h3>Select a cancer cell line</h3><p>Choose one of the 50 supported cell lines.</p></div></li>
+            <li><svg aria-hidden="true" width="32" height="32"><use href="#response-icon"/></svg><div><h3>Explore pathway responses</h3><p>Review predictions, visualizations, and AI-generated biological interpretations.</p></div></li>
+          </ol>
+          <figure class="screenshot-frame">
+            <a class="screenshot-link" href="assets/virtual_cell_screenshot.webp" target="_blank" rel="noopener">
+              <div class="frame-header" aria-hidden="true"><i></i><i></i><i></i><span>Virtual Cell application</span><span class="screenshot-action">View full size</span></div>
+              <img src="assets/virtual_cell_screenshot.webp" width="1918" height="908" alt="Virtual Cell prediction screen with a SMILES input, a cancer cell line selector, and a Run Prediction button.">
+              <span class="sr-only"> View full size in a new tab.</span>
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo dark-section" tabindex="-1" aria-labelledby="demo-title">
+      <div class="wrap demo-layout">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Demo</p>
+          <h2 id="demo-title">See Virtual Cell in action.</h2>
+          <p>The recorded walkthrough will show how to enter a compound, choose a cell line, and interpret the predicted pathway responses.</p>
+        </div>
+        <div class="video-frame" id="video-frame">
+          <div class="video-placeholder"><span class="video-icon"><svg aria-hidden="true" width="31" height="31"><use href="#play-icon"/></svg></span><p>Recorded Product Demonstration <span>— Coming Soon</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="technology" class="section technology" tabindex="-1" aria-labelledby="technology-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Data &amp; technology</p>
+          <h2 id="technology-title">How the model works.</h2>
+          <p>We trained the model on Tahoe-100M single-cell drug perturbation data, using <strong>289 drugs</strong> and <strong>14,450 drug–cell-line observations</strong>.</p>
+        </div>
+        <figure class="pipeline-figure">
+          <figcaption><strong>Model pipeline</strong><span>From chemical structure to pathway-level prediction</span></figcaption>
+          <ol class="pipeline" role="list">
+            <li><svg aria-hidden="true" width="24" height="24"><use href="#compound-icon"/></svg><strong>Drug SMILES</strong><span>Chemical structure</span></li>
+            <li><svg aria-hidden="true" width="24" height="24"><use href="#response-icon"/></svg><strong>PredLINCS</strong><span>978 predicted LINCS gene-response features</span></li>
+            <li><svg aria-hidden="true" width="24" height="24"><use href="#response-icon"/></svg><strong>PCA</strong><span>Two components retain ≈82.1% of standardized feature variance</span></li>
+            <li><svg aria-hidden="true" width="24" height="24"><use href="#cell-icon"/></svg><strong>Feature pairing</strong><span>Add 50 one-hot encoded cell-line features</span></li>
+            <li><svg aria-hidden="true" width="24" height="24"><use href="#response-icon"/></svg><strong>Ridge regression</strong><span>Predict log<sub>2</sub> fold changes for 50 Hallmark pathways at 5 µM</span></li>
+          </ol>
+        </figure>
+        <div class="architecture">
+          <div><h3>Application architecture</h3><p>The research application uses these services. This project website runs as a standalone static site.</p></div>
+          <dl class="stack">
+            <div><dt>Streamlit</dt><dd>User interface</dd></div>
+            <div><dt>Flask</dt><dd>Prediction API</dd></div>
+            <div><dt>Redis</dt><dd>Caching</dd></div>
+            <div><dt>Docker</dt><dd>Containerization</dd></div>
+            <div><dt>Amazon S3</dt><dd>Model storage</dd></div>
+            <div><dt>Amazon Bedrock</dt><dd>AI-generated interpretations</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section results" tabindex="-1" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Model evaluation</p>
+          <h2 id="results-title">Testing on unseen drugs.</h2>
+          <p>We compared Ridge regression, a multilayer perceptron (MLP), XGBoost, and an ensemble using five drug-disjoint cross-validation folds. Each fold reserved entire drugs for validation.</p>
+        </div>
+        <figure class="chart-card">
+          <figcaption><h3>Cross-validation performance</h3><p>Mean Spearman correlation ± one standard deviation across five drug-disjoint cross-validation folds.</p></figcaption>
+          <table class="chart">
+            <colgroup><col class="model-column"><col></colgroup>
+            <thead class="sr-only"><tr><th scope="col">Model</th><th scope="col">Mean Spearman correlation ± standard deviation</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mean Predictor</th><td><span class="chart-measurement">
+                <span class="bar-track" style="--mean:.2689; --sd:.0183" aria-hidden="true"><span class="bar baseline"></span><span class="error-bar"></span></span>
+                <span class="chart-value">0.2689 ± 0.0183</span>
+              </span></td></tr>
+              <tr><th scope="row">XGBoost</th><td><span class="chart-measurement">
+                <span class="bar-track" style="--mean:.3764; --sd:.0146" aria-hidden="true"><span class="bar"></span><span class="error-bar"></span></span>
+                <span class="chart-value">0.3764 ± 0.0146</span>
+              </span></td></tr>
+              <tr><th scope="row">MLP</th><td><span class="chart-measurement">
+                <span class="bar-track" style="--mean:.4186; --sd:.0141" aria-hidden="true"><span class="bar"></span><span class="error-bar"></span></span>
+                <span class="chart-value">0.4186 ± 0.0141</span>
+              </span></td></tr>
+              <tr class="selected-model"><th scope="row">Ridge PCA2</th><td><span class="chart-measurement">
+                <span class="bar-track" style="--mean:.4242; --sd:.0172" aria-hidden="true"><span class="bar"></span><span class="error-bar"></span></span>
+                <span class="chart-value">0.4242 ± 0.0172</span>
+              </span></td></tr>
+              <tr><th scope="row">Ensemble</th><td><span class="chart-measurement">
+                <span class="bar-track" style="--mean:.4259; --sd:.0163" aria-hidden="true"><span class="bar"></span><span class="error-bar"></span></span>
+                <span class="chart-value">0.4259 ± 0.0163</span>
+              </span></td></tr>
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td><span class="chart-measurement"><span class="chart-axis"><span>0</span><span>0.1</span><span>0.2</span><span>0.3</span><span>0.4</span><span>0.5</span></span></span></td></tr></tfoot>
+          </table>
+          <p class="model-note">We selected <strong>Ridge PCA2</strong> because it had the highest mean Spearman correlation of any standalone model. The ensemble’s marginal improvement over Ridge fell short of statistical significance in our paired drug-level analysis, so we chose the simpler model.</p>
+        </figure>
+        <div class="holdout">
+          <div class="section-heading">
+            <h3>Held-out test results</h3>
+            <p>The test set included <strong>75 previously unseen drugs</strong> and <strong>3,750 drug–cell-line observations</strong>, with zero drug overlap with training data.</p>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <h4>Spearman correlation</h4><p class="metric-impact">48.2% <span>relative improvement</span></p>
+              <dl><div><dt>Mean Predictor</dt><dd>0.2969</dd></div><div><dt>Ridge PCA2</dt><dd>0.4400</dd></div></dl>
+              <p>Improved pathway rankings for <strong>86.7%</strong> of unseen drugs.</p>
+            </article>
+            <article class="metric-card">
+              <h4>Root mean squared error</h4><p class="metric-impact">5.1% <span>relative reduction</span></p>
+              <dl><div><dt>Mean Predictor</dt><dd>0.0447</dd></div><div><dt>Ridge PCA2</dt><dd>0.0424</dd></div></dl>
+              <p>Improved drug-level RMSE for <strong>84.0%</strong> of unseen drugs.</p>
+            </article>
+          </div>
+          <p class="significance">We used two-sided Wilcoxon signed-rank tests on paired drug-level metrics, comparing Ridge PCA2 with the Mean Predictor for each unseen drug. Both held-out improvements were statistically significant (<i>p</i> &lt; 0.001 for both metrics).</p>
+          <figure class="paired-plot" id="held-out-plot" hidden>
+            <figcaption>Held-out paired Spearman correlations</figcaption>
+          </figure>
+          <div class="definitions">
+            <h4>How to read the metrics</h4>
+            <dl>
+              <div><dt>Spearman correlation</dt><dd>How closely the predicted pathway rankings match the observed rankings. Higher is better.</dd></div>
+              <div><dt>RMSE</dt><dd>The typical size of the prediction error, with larger errors weighted more heavily. Lower is better.</dd></div>
+              <div><dt>Mean Predictor</dt><dd>A baseline that predicts each pathway’s average response in the training data, regardless of the submitted drug or cell line.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section limitations dark-section" aria-labelledby="limitations-title">
+      <div class="wrap limitations-layout">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Limitations &amp; future work</p>
+          <h2 id="limitations-title">Where predictions fit.</h2>
+        </div>
+        <div class="limitations-copy">
+          <div><h3>Current scope</h3><ul>
+            <li>Predictions are limited to the 50 supported cancer cell lines at a fixed concentration of 5 µM.</li>
+            <li>Predictions require experimental validation and do not establish drug efficacy or safety.</li>
+            <li>The current Ridge model has limited capacity to represent complex drug–cell-line interactions.</li>
+          </ul></div>
+          <div><h3>Future work</h3><p>Expand biological coverage, incorporate more concentrations, improve predictive performance, and validate predictions experimentally.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="section team" tabindex="-1" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Team</p>
+          <h2 id="team-title">The people behind Virtual Cell.</h2>
+          <p>UC Berkeley School of Information<br>Master of Information and Data Science<br>Data Science 210 — Capstone, Fall 2026</p>
+        </div>
+        <ul class="team-grid" role="list">
+          <li data-person="rebecca"><span class="avatar" aria-hidden="true">RM</span><h3>Rebecca Marton</h3><p>Subject Matter Expert &amp; Data Analysis</p></li>
+          <li data-person="kevin"><span class="avatar" aria-hidden="true">KR</span><h3>Shinkyum (Kevin) Rho</h3><p>Infrastructure &amp; Data Engineering</p></li>
+          <li data-person="drashti"><span class="avatar" aria-hidden="true">DP</span><h3>Drashti Patel</h3><p>Model Evaluation &amp; MVP Development</p></li>
+          <li data-person="raymond"><span class="avatar" aria-hidden="true">RH</span><h3>Raymond Hernandez</h3><p>Project Management &amp; Machine Learning</p></li>
+          <li data-person="ryan"><span class="avatar" aria-hidden="true">RW</span><h3>Ryan Wenstrom</h3><p>Product Management</p></li>
+        </ul>
+        <div class="instructors"><h3>Instructors</h3><p>Fred Nugen <span aria-hidden="true">·</span> Uri Schonfeld</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-layout">
+        <div>
+          <a class="brand" href="#overview"><svg aria-hidden="true" width="34" height="34"><use href="#brand-icon"/></svg><span>Virtual Cell</span></a>
+          <p>A UC Berkeley MIDS capstone project.</p>
+        </div>
+        <div class="footer-resources">
+          <h2>Project resources</h2>
+          <ul>
+            <li id="resource-slides" hidden>Final Presentation Slides</li>
+            <li id="resource-berkeley" hidden>Berkeley iSchool Project Page</li>
+            <li id="resource-github" hidden>GitHub Repository</li>
+            <li><a href="#demo">Recorded Demonstration</a></li>
+          </ul>
+        </div>
+      </div>
+      <section class="footer-credits" id="project-credits" aria-labelledby="credits-title" hidden>
+        <h2 id="credits-title">References and acknowledgements</h2>
+        <div class="credits-grid">
+          <div id="project-references" hidden><h3>Scientific and dataset references</h3><ul></ul></div>
+          <div id="project-acknowledgements" hidden><h3>Project acknowledgements</h3><ul></ul></div>
+        </div>
+      </section>
+      <p class="footer-note">Generative AI assisted with drafting, design, and implementation of this website. The project application uses Amazon Bedrock to generate biological interpretations.</p>
+    </div>
+  </footer>
+</body>
+</html>
