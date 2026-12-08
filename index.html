@@ -113,15 +113,68 @@
       </dl>
     </section>
 
-    <section class="section problem" aria-labelledby="problem-title">
-      <div class="wrap problem-layout">
-        <div>
-          <p class="eyebrow"><span></span> The problem</p>
-          <h2 id="problem-title">Which compounds<br class="desktop-break"> should go to the lab?</h2>
+    <section id="problem" class="section problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="problem-layout">
+          <div>
+            <p class="eyebrow"><span></span> The problem</p>
+            <h2 id="problem-title">Which compounds<br class="desktop-break"> should go to the lab?</h2>
+          </div>
+          <div class="problem-copy">
+            <p>Experimental drug screening takes time and laboratory resources. When researchers have many compounds to consider, deciding which ones to evaluate is a challenge in itself.</p>
+            <p>Virtual Cell gives computational and molecular biologists predicted pathway-level responses they can use to prioritize candidates and develop hypotheses for experimental validation.</p>
+          </div>
         </div>
-        <div class="problem-copy">
-          <p>Experimental drug screening takes time and laboratory resources. When researchers have many compounds to consider, deciding which ones to evaluate is a challenge in itself.</p>
-          <p>Virtual Cell gives computational and molecular biologists predicted pathway-level responses they can use to prioritize candidates and develop hypotheses for experimental validation.</p>
+        <div class="development-context" id="development-context" hidden>
+          <h3>Drug development at a glance</h3>
+          <p>These estimates apply to the broader drug development process, including clinical trials and regulatory approval.</p>
+          <ul class="development-stats" role="list"></ul>
+        </div>
+        <div class="problem-details">
+          <div class="problem-detail-copy">
+            <div>
+              <h3>Who it’s for</h3>
+              <p>Virtual Cell is intended for computational and molecular biologists at pharmaceutical companies and biotechnology firms of all sizes. It may be particularly useful to smaller biotech teams with limited access to dedicated computational modeling resources.</p>
+            </div>
+            <div>
+              <h3>Pathway-level predictions</h3>
+              <p>Virtual Cell predicts responses across 50 interpretable Hallmark pathways. This gives researchers a view of processes such as metabolism, immune response, cell migration, replication, and death without having to interpret thousands of individual gene responses.</p>
+            </div>
+          </div>
+          <figure class="pathway-comparison">
+            <div class="pathway-comparison-grid">
+              <div>
+                <svg viewBox="0 0 160 60" aria-hidden="true" focusable="false">
+                  <defs><pattern id="gene-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="currentColor"/></pattern></defs>
+                  <rect x="8" y="3" width="144" height="54" fill="url(#gene-dots)"/>
+                </svg>
+                <strong>≈20,000</strong>
+                <span>Human protein-coding genes</span>
+              </div>
+              <div>
+                <svg viewBox="0 0 160 60" aria-hidden="true" focusable="false">
+                  <path d="M25 30h29l26-17 26 17h29M54 30l26 17 26-17M80 13v34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <g fill="#edf5f2" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="25" cy="30" r="4"/><circle cx="54" cy="30" r="6"/><circle cx="80" cy="13" r="5"/>
+                    <circle cx="80" cy="47" r="5"/><circle cx="106" cy="30" r="6"/><circle cx="135" cy="30" r="4"/>
+                  </g>
+                </svg>
+                <strong>50</strong>
+                <span>Hallmark pathway prediction targets</span>
+              </div>
+            </div>
+            <figcaption>Genome-wide context and the scope of the model’s predictions. <a href="https://www.genome.gov/genetics-glossary/Gene">NHGRI</a> · <a href="https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp">MSigDB</a></figcaption>
+          </figure>
+        </div>
+        <div class="market-overview">
+          <div>
+            <h3>The broader AI drug discovery market</h3>
+            <p>Global estimates from <a href="https://www.marketsandmarkets.com/Market-Reports/ai-in-drug-discovery-market-151193446.html">MarketsandMarkets (2026)</a>. See also <a href="https://www.mordorintelligence.com/industry-reports/in-silico-drug-discovery-market">Mordor Intelligence (2026)</a> for the related in-silico drug discovery market.</p>
+          </div>
+          <dl class="market-values">
+            <div><dt>2026 estimate</dt><dd>$5.09B</dd></div>
+            <div><dt>2031 projection</dt><dd>$17.56B</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -166,8 +219,43 @@
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow"><span></span> Data &amp; technology</p>
-          <h2 id="technology-title">How the model works.</h2>
-          <p>We trained the model on Tahoe-100M single-cell drug perturbation data, using <strong>289 drugs</strong> and <strong>14,450 drug–cell-line observations</strong>.</p>
+          <h2 id="technology-title">Built on large-scale biological data.</h2>
+          <p>The publicly available <a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M">Tahoe-100M dataset</a> profiles single-cell responses to drug perturbations across 50 cancer cell lines and 379 drugs at multiple concentrations. Following preprocessing and filtering, our final modeling dataset consists of 364 drugs evaluated at a fixed concentration of 5 µM.</p>
+        </div>
+        <div class="dataset-overview">
+          <figure class="dataset-split">
+            <figcaption>
+              <h3>Final modeling dataset</h3>
+              <p>Virtual Cell uses a subset of Tahoe-100M at a fixed concentration of <strong>5 µM</strong>, with <strong>50 supported cancer cell lines</strong> and <strong>50 Hallmark pathway prediction targets</strong>.</p>
+            </figcaption>
+            <div class="dataset-split-bar" aria-hidden="true"><span></span><span></span></div>
+            <table class="dataset-counts">
+              <thead><tr><th scope="col">Split</th><th scope="col">Drugs</th><th scope="col">Drug–cell-line observations</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="split-key training-key" aria-hidden="true"></span>Training</th><td>289</td><td>14,450</td></tr>
+                <tr><th scope="row"><span class="split-key testing-key" aria-hidden="true"></span>Held-out testing</th><td>75</td><td>3,750</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td>364</td><td>18,200</td></tr></tfoot>
+            </table>
+            <p class="dataset-split-note">All 75 held-out drugs were previously unseen, with zero drug overlap between training and testing.</p>
+          </figure>
+          <div class="dataset-targets">
+            <h3>What the model predicts</h3>
+            <p>Each target describes the change in a biological pathway response relative to control cells, expressed as log<sub>2</sub> fold change.</p>
+            <figure class="fold-figure">
+              <figcaption>How to read log<sub>2</sub> fold change</figcaption>
+              <dl class="fold-values">
+                <div><dt>−1</dt><dd><span class="fold-scale fold-half" aria-hidden="true"></span>Half the control value</dd></div>
+                <div><dt>0</dt><dd><span class="fold-scale fold-control" aria-hidden="true"></span>No change from control</dd></div>
+                <div><dt>+1</dt><dd><span class="fold-scale" aria-hidden="true"></span>Twice the control value</dd></div>
+              </dl>
+              <p>Illustrative values for interpreting the scale.</p>
+            </figure>
+            <h4>Examples of Hallmark processes</h4>
+            <ul class="process-list" role="list">
+              <li>Metabolism</li><li>Immune response</li><li>Cell migration</li><li>Cell replication</li><li>Cell death</li>
+            </ul>
+          </div>
         </div>
         <figure class="pipeline-figure">
           <figcaption><strong>Model pipeline</strong><span>From chemical structure to pathway-level prediction</span></figcaption>

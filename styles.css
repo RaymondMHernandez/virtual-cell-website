@@ -83,6 +83,28 @@ h3, h4 { line-height: 1.24; letter-spacing: -.025em; font-weight: 700; }
 .eyebrow + h2 { margin-top: .8rem; }
 .problem-copy p, .section-heading > p:not(.eyebrow), .architecture p, .section-heading + p { color: var(--muted); font-size: 1.1rem; }
 .problem-copy p + p { margin-top: 1rem; }
+.problem-details, .dataset-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.problem-details, .development-context { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.problem-detail-copy { display: grid; gap: 1.25rem; }
+.problem-details h3, .market-overview h3, .development-context h3, .dataset-overview h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+.problem-detail-copy p, .market-overview p, .development-context p, .dataset-overview p { margin-top: .45rem; color: var(--muted); }
+.problem a, .technology a { color: var(--teal); text-underline-offset: .18em; }
+.pathway-comparison { padding: clamp(.9rem, 2.4vw, 1.5rem); background: #edf5f2; border: 1px solid #cddfda; border-radius: .75rem; }
+.pathway-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
+.pathway-comparison-grid > div { padding-inline: .45rem; }
+.pathway-comparison-grid > div + div { border-inline-start: 1px solid #cddfda; }
+.pathway-comparison svg { width: min(100%, 10rem); height: auto; margin: 0 auto .45rem; color: var(--teal); }
+.pathway-comparison strong, .stat-value, .market-values dd { display: block; color: var(--teal); font-size: clamp(1.65rem, 3.3vw, 2.55rem); font-weight: 710; line-height: 1.15; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.pathway-comparison span { display: block; margin-top: .35rem; color: var(--ink); font-size: .9rem; line-height: 1.35; }
+.pathway-comparison figcaption { margin-top: .9rem; padding-top: .7rem; border-top: 1px solid #cddfda; color: var(--muted); font-size: .85rem; }
+.development-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem; list-style: none; margin: .9rem 0 0; padding: 0; }
+.development-stats li { padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: .65rem; }
+.development-stats small { display: block; margin-top: .45rem; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.market-overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 1rem 2rem; margin-top: clamp(1.75rem, 4vw, 2.75rem); padding: 1rem clamp(1rem, 3vw, 1.5rem); background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+.market-overview p { font-size: .9rem; }
+.market-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.market-values div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .25rem; border-inline-start: 1px solid var(--line); padding-inline-start: .8rem; }
+.market-values dt { color: var(--muted); font-size: .9rem; }
 .section-heading { max-width: 47rem; }
 .section-heading > p:not(.eyebrow) { margin-top: 1.1rem; max-width: 40rem; }
 
@@ -115,6 +137,31 @@ h3, h4 { line-height: 1.24; letter-spacing: -.025em; font-weight: 700; }
 .video-frame iframe, .video-frame video { display: block; width: 100%; height: 100%; border: 0; }
 .video-frame video { object-fit: contain; }
 .video-frame iframe:focus-visible, .video-frame video:focus-visible { outline-offset: -4px; }
+
+.dataset-overview { margin-top: 1.65rem; align-items: center; }
+.dataset-split { background: #fff; border: 1px solid var(--line); border-radius: .75rem; padding: clamp(.85rem, 2.4vw, 1.35rem); }
+.dataset-split-bar { display: grid; grid-template-columns: 289fr 75fr; gap: .2rem; height: .55rem; margin-block: 1rem .55rem; overflow: hidden; border-radius: .25rem; }
+.dataset-split-bar span:first-child, .training-key { background: var(--teal); }
+.dataset-split-bar span:last-child, .testing-key { background: #91b8b0; }
+.dataset-counts { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.dataset-counts th, .dataset-counts td { padding: .45rem .3rem; text-align: end; border-bottom: 1px solid var(--line); }
+.dataset-counts thead { color: var(--muted); font-size: .85rem; line-height: 1.3; }
+.dataset-counts th:first-child { text-align: start; padding-inline-start: 0; }
+.dataset-counts tfoot { font-weight: 700; }
+.split-key { display: inline-block; width: .55rem; height: .55rem; margin-inline-end: .35rem; border-radius: .12rem; }
+.dataset-split .dataset-split-note { margin-top: .65rem; font-size: .9rem; }
+.fold-figure { margin-top: .95rem; padding: .85rem; background: #edf5f2; border: 1px solid #cddfda; border-radius: .65rem; }
+.fold-figure figcaption { font-weight: 700; }
+.fold-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-top: .5rem; }
+.fold-values dt { color: var(--teal); font-size: 1.45rem; font-weight: 710; line-height: 1.2; }
+.fold-values dd { color: var(--muted); font-size: .85rem; line-height: 1.35; }
+.fold-scale { display: block; width: min(100%, 3.3rem); height: .22rem; background: var(--teal); border-radius: .14rem; margin-block: .32rem; }
+.fold-half { width: min(25%, .825rem); }
+.fold-control { width: min(50%, 1.65rem); }
+.fold-figure > p { margin-top: .7rem; font-size: .85rem; }
+.dataset-targets h4 { margin-top: .95rem; }
+.process-list { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; margin: .45rem 0 0; }
+.process-list li { padding: .17rem .55rem; border: 1px solid #cddfda; border-radius: .35rem; background: #fff; color: var(--muted); font-size: .85rem; }
 
 .pipeline-figure { margin-block: 2rem 2.6rem; background: #edf5f2; border: 1px solid #cddfda; border-radius: .75rem; padding: clamp(1rem, 3vw, 2rem); }
 .pipeline-figure figcaption { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; color: var(--muted); }
@@ -228,6 +275,7 @@ h3, h4 { line-height: 1.24; letter-spacing: -.025em; font-weight: 700; }
   .site-header nav[data-collapsible] a { padding-inline: .5rem; }
   .site-header nav[data-collapsible] a[aria-current]::after { display: none; }
   .hero-layout, .problem-layout, .product-layout, .demo-layout, .architecture, .limitations-layout { grid-template-columns: 1fr; gap: 1.6rem; }
+  .problem-details, .dataset-overview, .market-overview { grid-template-columns: 1fr; }
   .hero-layout { padding-bottom: 2rem; }
   .hero-figure { width: min(100%, 33rem); margin-inline: auto; }
   .hero-stats { grid-template-columns: 1fr 1fr 1.25fr; }

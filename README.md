@@ -22,6 +22,7 @@ Edit `SITE_CONFIG` at the top of `script.js`.
 
 | Setting | What to supply |
 | --- | --- |
+| `developmentStats` | Add the original citation to each statistic’s `source` field and optionally its public HTTPS `url`. Each card stays hidden until its own citation is supplied. |
 | `demo.mp4Path` | Optional path to a local MP4, such as `assets/demo.mp4`. It takes priority when both video sources are configured. |
 | `demo.captionsPath` | Optional path to English WebVTT captions for the MP4, such as `assets/demo.en.vtt`. |
 | `demo.youtubeEmbedUrl` | Optional YouTube embed URL such as `https://www.youtube-nocookie.com/embed/VIDEO_ID`. It is used when the MP4 is unset or fails. Use a video that permits embedding and include captions. |

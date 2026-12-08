@@ -2,6 +2,12 @@
 
 // Add the team's media, credits, and public URLs here when they are available.
 const SITE_CONFIG = {
+  // Add each original citation to source before publishing its statistic. A public HTTPS URL is optional.
+  developmentStats: [
+    { value: "$1.3B", description: "Estimated average R&D cost per approved drug.", source: "", url: "" }, // SOURCE NEEDED: R&D cost.
+    { value: "10–15 years", description: "Typical timeline from drug discovery to approval.", source: "", url: "" }, // SOURCE NEEDED: development timeline.
+    { value: "14%", description: "Estimated share of Phase I candidates that ultimately reach approval.", source: "", url: "" }, // SOURCE NEEDED: Phase I approval rate.
+  ],
   demo: {
     mp4Path: "", // Place an MP4 in assets/ and enter its path here, e.g. "assets/demo.mp4".
     captionsPath: "", // Optional English WebVTT captions for the MP4, e.g. "assets/demo.en.vtt".
@@ -112,6 +118,32 @@ function publicUrl(value) {
     return null;
   }
 }
+
+const developmentContext = document.querySelector("#development-context");
+const developmentStats = developmentContext.querySelector("ul");
+SITE_CONFIG.developmentStats.forEach(({ value, description, source, url }) => {
+  if (!source.trim()) return;
+
+  const card = document.createElement("li");
+  const statistic = document.createElement("strong");
+  statistic.className = "stat-value";
+  statistic.textContent = value;
+  const detail = document.createElement("p");
+  detail.textContent = description;
+  const citation = document.createElement("small");
+  const destination = publicUrl(url);
+  if (destination) {
+    const link = document.createElement("a");
+    link.href = destination.href;
+    link.textContent = source;
+    citation.append(link);
+  } else {
+    citation.textContent = source;
+  }
+  card.append(statistic, detail, citation);
+  developmentStats.append(card);
+});
+if (developmentStats.children.length) developmentContext.hidden = false;
 
 function addConfiguredImage(container, src, alt, onLoad) {
   if (!src) return;
