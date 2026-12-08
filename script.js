@@ -15,8 +15,8 @@ const SITE_CONFIG = {
   },
   heldOutPlot: { src: "", alt: "" }, // Original plot file and a description of the figure.
   teamPhotos: {
-    rebecca: "",
-    kevin: "",
+    rebecca: "assets/Rebecca.webp",
+    kevin: "assets/Kevin.webp",
     drashti: "",
     raymond: "assets/Raymond.webp",
     ryan: "",
@@ -166,8 +166,10 @@ if (plotAlt.trim()) {
 
 document.querySelectorAll("[data-person]").forEach((card) => {
   const avatar = card.querySelector(".avatar");
-  addConfiguredImage(avatar, SITE_CONFIG.teamPhotos[card.dataset.person], "", () => {
+  const name = card.querySelector("h3").textContent;
+  addConfiguredImage(avatar, SITE_CONFIG.teamPhotos[card.dataset.person], `Portrait of ${name}`, () => {
     avatar.textContent = "";
+    avatar.removeAttribute("aria-hidden");
   });
 });
 

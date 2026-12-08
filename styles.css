@@ -37,7 +37,7 @@ sub { line-height: 0; }
 .site-header { position: sticky; z-index: 4; top: 0; background: var(--navy); color: #e8f1f2; border-bottom: 1px solid #263a47; }
 .header-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; width: fit-content; font-weight: 720; font-size: 1.2rem; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
-.brand svg { color: var(--mint); flex: none; }
+.brand img { display: block; flex: none; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.9rem, 2.7vw, 2.4rem); }
 .site-header nav a { position: relative; color: #bfced4; text-decoration: none; font-size: .94rem; padding-block: .6rem; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--mint); }
