@@ -17,13 +17,13 @@ const SITE_CONFIG = {
   teamPhotos: {
     rebecca: "assets/Rebecca.webp",
     kevin: "assets/Kevin.webp",
-    drashti: "",
+    drashti: "assets/Drashti.webp",
     raymond: "assets/Raymond.webp",
     ryan: "assets/Ryan.webp",
   },
   resources: {
     slides: "assets/final-presentation.pdf", // The link appears when the site serves this PDF.
-    berkeley: "", // Enter the public HTTPS project-page URL when it is available.
+    berkeley: "https://www.ischool.berkeley.edu/programs/mids/capstone/2026c-fall/virtual-cell-drug-prioritization",
     github: "", // Leave blank while the repository is private. Enter its public HTTPS URL to show the link.
   },
   credits: {
@@ -272,7 +272,7 @@ async function showSlidesIfAvailable() {
   }
 }
 
-showResource("berkeley", publicUrl(SITE_CONFIG.resources.berkeley));
+showResource("berkeley", publicUrl(SITE_CONFIG.resources.berkeley), true);
 showResource("github", publicUrl(SITE_CONFIG.resources.github));
 showSlidesIfAvailable();
 
