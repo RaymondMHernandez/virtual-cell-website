@@ -9,7 +9,7 @@ const SITE_CONFIG = {
     { value: "14%", description: "Estimated share of Phase I candidates that ultimately reach approval.", source: "", url: "" }, // SOURCE NEEDED: Phase I approval rate.
   ],
   demo: {
-    mp4Path: "", // Place an MP4 in assets/ and enter its path here, e.g. "assets/demo.mp4".
+    mp4Path: "assets/Virtual_Cell_Demo.mp4", // Set to a local MP4 path in assets/.
     captionsPath: "", // Optional English WebVTT captions for the MP4, e.g. "assets/demo.en.vtt".
     youtubeEmbedUrl: "", // e.g. "https://www.youtube-nocookie.com/embed/VIDEO_ID". Used if the MP4 is absent or fails to load.
   },
@@ -19,7 +19,7 @@ const SITE_CONFIG = {
     kevin: "assets/Kevin.webp",
     drashti: "",
     raymond: "assets/Raymond.webp",
-    ryan: "",
+    ryan: "assets/Ryan.webp",
   },
   resources: {
     slides: "assets/final-presentation.pdf", // The link appears when the site serves this PDF.
